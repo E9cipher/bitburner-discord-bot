@@ -212,7 +212,7 @@ Searching ...
 async function search(searchText: string, searchOptions: SearchOptions): Promise<string> {
   const exactUrl = exactSearch(searchText, searchOptions);
   if (exactUrl) {
-    if (exactUrl.includes("blob/dev/")) {
+    if (exactUrl.includes("blob/dev/") && searchOptions.type === "ns" && searchOptions.buildType === "both") {
       return `Search text: ${searchText}\n- ${exactUrl}\nThis API is only available in the dev version.`;
     } else {
       return `Search text: ${searchText}\n- ${exactUrl}`;
@@ -239,7 +239,7 @@ async function search(searchText: string, searchOptions: SearchOptions): Promise
     return `Search text: ${searchText}\nNo results found.`;
   }
   const resultsText = [...results].join("\n- ");
-  if (resultsText.includes("blob/dev/")) {
+  if (resultsText.includes("blob/dev/") && searchOptions.type === "ns" && searchOptions.buildType === "both") {
     const warningMessage =
       results.size === 1
         ? "This API is only available in the dev version."
