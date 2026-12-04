@@ -291,8 +291,8 @@ function handleTipAndFun(interaction: Interaction, handlers: TipAndFunHandler) {
 }
 
 function handlePullRequest(interaction: Interaction) {
-  const number = interaction.data.options?.[0]?.value;
-  if (typeof number !== "number" || !Number.isSafeInteger(number) || number < 1) {
+  const prNumber = interaction.data.options?.[0]?.value;
+  if (typeof prNumber !== "number" || !Number.isSafeInteger(prNumber) || prNumber < 1) {
     return Response.json({
       type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
       data: {
@@ -304,7 +304,8 @@ function handlePullRequest(interaction: Interaction) {
   return Response.json({
     type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
     data: {
-      content: `<https://github.com/bitburner-official/bitburner-src/pull/${number}>`,
+      content: `https://github.com/bitburner-official/bitburner-src/pull/${prNumber}`,
+      flags: SUPPRESS_EMBEDS,
     },
   });
 }
