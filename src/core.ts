@@ -157,12 +157,21 @@ async function handleSearch(interaction: Interaction) {
     });
   }
 
+  const containSpoilerWords = resultOfCheckingSearchRequest.words.some((word) => {
+    const lowerCaseWord = word.toLowerCase();
+    for (const spoilerWord of spoilerWords) {
+      if (lowerCaseWord.includes(spoilerWord)) {
+        return true;
+      }
+    }
+    return false;
+  });
   // Spoiler request
   if (
     interaction.data.name === "ns" &&
     interaction.channel_id &&
     !spoilerChannels.has(interaction.channel_id) &&
-    resultOfCheckingSearchRequest.words.some((v) => spoilerWords.has(v.toLowerCase()))
+    containSpoilerWords
   ) {
     // Instruct users privately (ignore isEphemeral)
     return Response.json({
