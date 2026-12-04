@@ -83,6 +83,20 @@ const commands: SlashCommand[] = [
     ],
   },
   {
+    name: "fun",
+    description: "Show something funny",
+    type: 1,
+    options: [
+      {
+        name: "topic",
+        description: "The topic of the content (e.g. quack)",
+        type: 3,
+        required: true,
+        autocomplete: true,
+      },
+    ],
+  },
+  {
     name: "pull-request",
     description: "Link to a Bitburner pull request",
     type: 1,
@@ -96,16 +110,15 @@ const commands: SlashCommand[] = [
     ],
   },
   {
-    name: "fun",
-    description: "Show something funny",
+    name: "issue",
+    description: "Link to a Bitburner issue",
     type: 1,
     options: [
       {
-        name: "topic",
-        description: "The topic of the content (e.g. quack)",
-        type: 3,
+        name: "number",
+        description: "Issue number",
+        type: 4,
         required: true,
-        autocomplete: true,
       },
     ],
   },

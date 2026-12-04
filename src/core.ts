@@ -78,6 +78,8 @@ export async function handleDiscordRequest(request: Request): Promise<Response> 
         return handleTipAndFun(interaction, funHandlers);
       case "pull-request":
         return handlePullRequest(interaction);
+      case "issue":
+        return handleIssue(interaction);
     }
   }
 
@@ -305,6 +307,26 @@ function handlePullRequest(interaction: Interaction) {
     type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
     data: {
       content: `https://github.com/bitburner-official/bitburner-src/pull/${prNumber}`,
+      flags: SUPPRESS_EMBEDS,
+    },
+  });
+}
+
+function handleIssue(interaction: Interaction) {
+  const issueNumber = interaction.data.options?.[0]?.value;
+  if (typeof issueNumber !== "number" || !Number.isSafeInteger(issueNumber) || issueNumber < 1) {
+    return Response.json({
+      type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
+      data: {
+        content: "Invalid issue number",
+      },
+    });
+  }
+
+  return Response.json({
+    type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
+    data: {
+      content: `https://github.com/bitburner-official/bitburner-src/issues/${issueNumber}`,
       flags: SUPPRESS_EMBEDS,
     },
   });
